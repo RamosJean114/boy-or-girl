@@ -431,7 +431,7 @@ function vote(v,party){
 all('[name=ap]').forEach(e=>e.addEventListener('change',()=>vote(e.value,true)));
 
 // regalo opcional según el team
-const REG={Boy:'Pañales etapa 1⁠-⁠2, unas medias o un gorrito. También vale un sobrecito. ¡Lo importante es que vengas!',Girl:'Pañales etapa 0⁠-⁠1, una mantita o un babero. También vale un sobrecito. ¡Lo importante es que vengas!'};
+const REG={Boy:'Pañales etapa 1⁠-⁠2 o ropita unisex. También vale un sobrecito. ¡Lo importante es que vengas!',Girl:'Pañales etapa 0⁠-⁠1 o un kit de aseo para bebé. También vale un sobrecito. ¡Lo importante es que vengas!'};
 $('reg').onclick=()=>{if($('reg').getAttribute('aria-expanded')==='true')return;$('reg').setAttribute('aria-expanded','true');$('regt').textContent=REG[st.ap];burst(...mid($('reg').firstElementChild),['#dfb04a',...(st.ap==='Boy'?BLUE:PINK)],30);sfx('yay')};
 
 // confirmación
