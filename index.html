@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <title>Boy or Girl? Jean y Yulieth te invitan</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="¡Tenemos una sorpresa para ti! Toca para abrir tu invitación.">
+<meta name="description" content="¡Descubramos juntos una gran sorpresa! Toca para abrir tu invitación.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_CO">
-<meta property="og:title" content="Boy or Girl? Jean y Yulieth te invitan">
-<meta property="og:description" content="¡Tenemos una sorpresa para ti! Toca para abrir tu invitación.">
-<meta property="og:url" content="https://ramosjean114.github.io/boy-or-girl/">
+<meta property="og:title" content="💙💗 Jean &amp; Yulieth te invitan 🧸 ¿Team Boy o Team Girl?">
+<meta property="og:description" content="¡Descubramos juntos una gran sorpresa! Toca para abrir tu invitación.">
 <meta property="og:image" content="https://ramosjean114.github.io/boy-or-girl/portada.jpg"><meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -266,7 +265,9 @@ fieldset{border:0;margin:0;padding:0}
 <script>
 {
 // Número que recibe las confirmaciones: indicativo + número, sin + ni espacios.
-const WHATSAPP={send:'573023296198'};
+// Link normal: Jean. Link con ?de=yulieth: Yulieth.
+const DEYULIETH=/^yulieth/i.test(new URLSearchParams(location.search).get('de')||'');
+const WHATSAPP={send:DEYULIETH?'573122039379':'573023296198'};
 const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const R=(a,b)=>a+Math.random()*(b-a),steps=all('.step'),PINK=['#f9b0c6','#ef86a7','#ffd7e2','#dfb04a'],BLUE=['#9fd0f2','#6fb3e3','#d3eafb','#dfb04a'],MIX=['#f9b0c6','#9fd0f2','#ffffff','#dfb04a'];
 const st={open:false,step:0,n:1,ap:'',seen:false};
@@ -439,7 +440,7 @@ function count(d){
 $('menos').onclick=()=>{count(-1);sfx('tic')};$('mas').onclick=()=>{count(1);sfx('tic')};
 function link(){
   const si=$('va-si').checked,n=st.n;$('cuantos').hidden=!si;
-  let t=`¡Hola! Soy ${$('nombre').value.trim()}. `+(si?`Confirmo mi asistencia a la revelación de sexo. ${n===1?'Voy yo solamente.':`Vamos ${n} personas.`}`:'Gracias por la invitación a la revelación de sexo, pero no podré asistir.');
+  let t=`¡Hola${DEYULIETH?' Yulieth':' Jean'}! Soy ${$('nombre').value.trim()}. `+(si?`Confirmo mi asistencia a la revelación de sexo. ${n===1?'Voy yo solamente.':`Vamos ${n} personas.`}`:'Gracias por la invitación a la revelación de sexo, pero no podré asistir.');
   if(st.ap)t+=` Soy Team ${st.ap}.`;
   for(const i in WHATSAPP)$(i).href=$('otra').href=`https://wa.me/${WHATSAPP[i]}?text=${encodeURIComponent(t)}`;
 }
