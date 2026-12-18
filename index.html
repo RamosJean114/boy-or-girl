@@ -148,6 +148,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .fecha i{grid-column:1/-1;font:400 27px/1.25 var(--d)}
 .fecha em{justify-self:stretch;font:700 clamp(13px,3.7vw,18px)/1.2 var(--b);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;border-block:2px solid #d9ab4e;padding:9px 0}
 .fecha strong{font:400 clamp(58px,17vw,76px)/1.1 var(--d)}
+.scr .bar{margin-top:0;font-size:16px}
 .scr b{font-weight:600;font-size:17px;margin-top:12px}
 #faltan{display:flex;justify-content:center;gap:8px;width:100%;font-weight:600}
 #faltan span{flex:1;max-width:76px;border-radius:14px;background:#e2f1fc;font-size:13px;font-weight:500;padding:6px 0;line-height:1.3}#faltan span:nth-child(odd){background:#ffe6ee}#faltan b{display:block;font:600 22px/1.2 var(--b)}
@@ -169,6 +170,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .tapa{transform-box:fill-box;transform-origin:10% 100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1);animation:tapa 1.8s ease-in-out infinite}
 .reg[aria-expanded=true] .tapa{animation:none;transform:translate(-3px,-9px) rotate(-24deg)}
 @keyframes tapa{0%,60%,100%{transform:none}70%{transform:translateY(-4px) rotate(-5deg)}82%{transform:rotate(3deg)}}
+.fin{gap:12px}.fin h2{font-size:clamp(42px,12vw,58px)}.fin .who{font-size:clamp(38px,11vw,50px)!important;line-height:1.1}.fin .lnk{font-size:14px}
+.fin .two a{display:grid;place-items:center;min-height:54px;padding:6px 10px;border-radius:16px;border:2px solid #e3be6c;background:#fffaf0;color:inherit;text-decoration:none;line-height:1.2}
 #res{min-height:40px;font:400 30px/1.3 var(--v)}
 /* formulario */
 form{display:grid;gap:16px;text-align:left}form h2,form .sub2{text-align:center}
@@ -218,7 +221,7 @@ fieldset{border:0;margin:0;padding:0}
 <section class="step" hidden>
 <h2 tabindex="-1">¿Cuándo y dónde?</h2>
 <p id="tip">Raspa la tarjeta con el dedo para descubrirlo</p>
-<div class="scr"><div class="fecha"><i class="gold">Diciembre</i><em>Domingo</em><strong class="gold">20</strong><em>5 pm</em><i class="gold">2026</i></div><b>Carrera 15D #75A-12</b><canvas id="cv" aria-hidden="true"></canvas></div>
+<div class="scr"><div class="fecha"><i class="gold">Diciembre</i><em>Domingo</em><strong class="gold">20</strong><em>5 pm</em><i class="gold">2026</i></div><b>Carrera 15D #75A-12</b><span class="bar">Barrio La Esmeralda</span><canvas id="cv" aria-hidden="true"></canvas></div>
 <div class="row"><button class="lnk" id="skip" type="button">Ver sin raspar</button><div id="faltan" hidden></div><a id="map" hidden href="https://www.google.com/maps/search/?api=1&amp;query=Carrera%2015D%20%2375A-12%2C%20Barranquilla%2C%20Colombia" target="_blank" rel="noopener">Ver cómo llegar</a></div>
 </section>
 
@@ -242,6 +245,16 @@ fieldset{border:0;margin:0;padding:0}
 <a id="send" href="https://wa.me/" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
 <p id="msg" role="status"></p>
 </form>
+</section>
+
+<section class="step fin" hidden>
+<h2 tabindex="-1" id="fint">¡Te esperamos!</h2>
+<p id="finp"></p>
+<p class="rib" id="finr">Domingo 20 · 5 pm</p>
+<div class="two" id="finb"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Revelaci%C3%B3n+de+sexo%3A+Jean+y+Yulieth&amp;dates=20261220T170000%2F20261220T200000&amp;ctz=America%2FBogota&amp;location=Carrera+15D+%2375A-12%2C+Barrio+La+Esmeralda%2C+Barranquilla&amp;details=%C2%BFBoy+or+Girl%3F+%C2%A1Te+esperamos%21" target="_blank" rel="noopener">Guardar en calendario</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Carrera%2015D%20%2375A-12%2C%20Barranquilla%2C%20Colombia" target="_blank" rel="noopener">Cómo llegar</a></div>
+<p>Con todo nuestro amor,</p>
+<p class="who gold">Jean &amp; Yulieth</p>
+<a class="lnk" id="otra" href="https://wa.me/" target="_blank" rel="noopener">¿No enviaste el mensaje? Abrir WhatsApp</a>
 </section>
 
 <div class="nav"><button type="button" id="prev">Atrás</button><button type="button" id="next">Siguiente</button></div>
@@ -354,11 +367,11 @@ all('.bl').forEach(b=>b.addEventListener('click',()=>{
 
 // pasos
 function show(i,focus=true){
-  i=Math.max(0,Math.min(3,i));const rev=i<st.step;
+  i=Math.max(0,Math.min(4,i));const rev=i<st.step;
   if(st.step===1&&i!==1&&!st.seen)reveal(false);
   st.step=i;steps.forEach((s,k)=>{s.hidden=k!==i;s.classList.toggle('rev',rev)});
   [...$('dots').children].forEach((d,k)=>k===i?d.setAttribute('aria-current','step'):d.removeAttribute('aria-current'));
-  $('prev').textContent=i?'Atrás':'Cerrar';$('next').hidden=i===3;$('next').textContent=['Descubre cuándo','Elige tu team','Confirmar'][i]||'';
+  $('prev').textContent=i?'Atrás':'Cerrar';$('next').hidden=i>2;$('next').textContent=['Descubre cuándo','Elige tu team','Confirmar'][i]||'';
   if(i===1&&!st.seen)cover();
   if(focus){const h=steps[i].querySelector('h1,h2');h.style.outline='none';h.focus({preventScroll:true});$('inv').scrollIntoView()}
 }
@@ -412,7 +425,7 @@ function vote(v,party){
 all('[name=ap]').forEach(e=>e.addEventListener('change',()=>vote(e.value,true)));
 
 // regalo opcional según el team
-const REG={Boy:'Pañales etapa 0⁠-⁠1, unas medias o un gorrito. También vale un sobrecito. ¡Lo importante es que vengas!',Girl:'Pañales etapa 0⁠-⁠1, una mantita o un babero. También vale un sobrecito. ¡Lo importante es que vengas!'};
+const REG={Boy:'Pañales etapa 1⁠-⁠2, unas medias o un gorrito. También vale un sobrecito. ¡Lo importante es que vengas!',Girl:'Pañales etapa 0⁠-⁠1, una mantita o un babero. También vale un sobrecito. ¡Lo importante es que vengas!'};
 $('reg').onclick=()=>{if($('reg').getAttribute('aria-expanded')==='true')return;$('reg').setAttribute('aria-expanded','true');$('regt').textContent=REG[st.ap];burst(...mid($('reg').firstElementChild),['#dfb04a',...(st.ap==='Boy'?BLUE:PINK)],30);sfx('yay')};
 
 // confirmación
@@ -427,15 +440,26 @@ function link(){
   const si=$('va-si').checked,n=st.n;$('cuantos').hidden=!si;
   let t=`¡Hola! Soy ${$('nombre').value.trim()}. `+(si?`Confirmo mi asistencia a la revelación de sexo. ${n===1?'Voy yo solamente.':`Vamos ${n} personas.`}`:'Gracias por la invitación a la revelación de sexo, pero no podré asistir.');
   if(st.ap)t+=` Soy Team ${st.ap}.`;
-  for(const i in WHATSAPP)$(i).href=`https://wa.me/${WHATSAPP[i]}?text=${encodeURIComponent(t)}`;
+  for(const i in WHATSAPP)$(i).href=$('otra').href=`https://wa.me/${WHATSAPP[i]}?text=${encodeURIComponent(t)}`;
 }
 for(const e of ['input','change'])$('rsvp').addEventListener(e,()=>{link();$('msg').textContent=''});
 $('rsvp').addEventListener('submit',e=>e.preventDefault());
 for(const i in WHATSAPP)$(i).addEventListener('click',e=>{
   link();
   if(!$('nombre').value.trim()){e.preventDefault();$('msg').textContent='Escribe tu nombre para confirmar.';$('nombre').focus();return}
-  burst(...mid($('send')),MIX,40);$('msg').textContent='Falta un paso: toca Enviar en WhatsApp.';
+  setTimeout(cierre,700);
 });
+
+// cierre: aparece al tocar Confirmar
+function cierre(){
+  const si=$('va-si').checked,n=$('nombre').value.trim();
+  $('fint').textContent=si?'¡Te esperamos!':'¡Te extrañaremos!';
+  $('finp').textContent=si?`Gracias, ${n}. Toca Enviar en WhatsApp y prepárate para gritar: ¿boy or girl?`:`Gracias por avisarnos, ${n}. Toca Enviar en WhatsApp y pronto te contamos la gran noticia.`;
+  $('finr').hidden=$('finb').hidden=!si;$('fint').style.fontSize=si?'':'clamp(31px,9vw,48px)';
+  show(4);sfx('yay');
+  if(si)for(let i=0;i<7;i++)setTimeout(()=>{if(st.step===4)burst(innerWidth*R(.12,.88),innerHeight*R(.1,.45),[PINK,BLUE,MIX][i%3],26)},i*480);
+  all('#inv .osito').forEach((o,i)=>setTimeout(()=>{o.classList.add('hop');setTimeout(()=>o.classList.remove('hop'),720)},i*250));
+}
 
 // sobre
 let busy=false;
