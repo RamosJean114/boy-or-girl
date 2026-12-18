@@ -170,7 +170,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .tapa{transform-box:fill-box;transform-origin:10% 100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1);animation:tapa 1.8s ease-in-out infinite}
 .reg[aria-expanded=true] .tapa{animation:none;transform:translate(-3px,-9px) rotate(-24deg)}
 @keyframes tapa{0%,60%,100%{transform:none}70%{transform:translateY(-4px) rotate(-5deg)}82%{transform:rotate(3deg)}}
-.fin{gap:12px}.fin h2{font-size:clamp(42px,12vw,58px)}.fin .who{font-size:clamp(38px,11vw,50px)!important;line-height:1.1}.fin .lnk{font-size:14px}
+.fin{gap:12px}.fin h2{font-size:clamp(42px,12vw,58px)}.fin .who{font-size:clamp(38px,11vw,50px)!important;line-height:1.1}.fin .lnk{font-size:14px}#find{line-height:1.35}
 .fin .two a{display:grid;place-items:center;min-height:54px;padding:6px 10px;border-radius:16px;border:2px solid #e3be6c;background:#fffaf0;color:inherit;text-decoration:none;line-height:1.2}
 #res{min-height:40px;font:400 30px/1.3 var(--v)}
 /* formulario */
@@ -251,10 +251,11 @@ fieldset{border:0;margin:0;padding:0}
 <h2 tabindex="-1" id="fint">¡Te esperamos!</h2>
 <p id="finp"></p>
 <p class="rib" id="finr">Domingo 20 · 5 pm</p>
+<p id="find"><b>Carrera 15D #75A-12</b><br>Barrio La Esmeralda</p>
 <div class="two" id="finb"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Revelaci%C3%B3n+de+sexo%3A+Jean+y+Yulieth&amp;dates=20261220T170000%2F20261220T200000&amp;ctz=America%2FBogota&amp;location=Carrera+15D+%2375A-12%2C+Barrio+La+Esmeralda%2C+Barranquilla&amp;details=%C2%BFBoy+or+Girl%3F+%C2%A1Te+esperamos%21" target="_blank" rel="noopener">Guardar en calendario</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Carrera%2015D%20%2375A-12%2C%20Barranquilla%2C%20Colombia" target="_blank" rel="noopener">Cómo llegar</a></div>
 <p>Con todo nuestro amor,</p>
 <p class="who gold">Jean &amp; Yulieth</p>
-<a class="lnk" id="otra" href="https://wa.me/" target="_blank" rel="noopener">¿No enviaste el mensaje? Abrir WhatsApp</a>
+<a class="lnk" id="otra" href="https://wa.me/" target="_blank" rel="noopener">¿Aún no enviaste el mensaje? Abrir WhatsApp</a>
 </section>
 
 <div class="nav"><button type="button" id="prev">Atrás</button><button type="button" id="next">Siguiente</button></div>
@@ -452,10 +453,10 @@ for(const i in WHATSAPP)$(i).addEventListener('click',e=>{
 
 // cierre: aparece al tocar Confirmar
 function cierre(){
-  const si=$('va-si').checked,n=$('nombre').value.trim();
+  const si=$('va-si').checked,n=$('nombre').value.trim().replace(/(^|\s)\S/g,x=>x.toUpperCase());
   $('fint').textContent=si?'¡Te esperamos!':'¡Te extrañaremos!';
-  $('finp').textContent=si?`Gracias, ${n}. Toca Enviar en WhatsApp y prepárate para gritar: ¿boy or girl?`:`Gracias por avisarnos, ${n}. Toca Enviar en WhatsApp y pronto te contamos la gran noticia.`;
-  $('finr').hidden=$('finb').hidden=!si;$('fint').style.fontSize=si?'':'clamp(31px,9vw,48px)';
+  $('finp').textContent=si?`¡Gracias, ${n}! Prepárate para gritar con nosotros: ¿boy or girl?`:`Gracias por avisarnos, ${n}. Muy pronto te contaremos la gran noticia.`;
+  $('finr').hidden=$('find').hidden=$('finb').hidden=!si;$('fint').style.fontSize=si?'':'clamp(31px,9vw,48px)';
   show(4);sfx('yay');
   if(si)for(let i=0;i<7;i++)setTimeout(()=>{if(st.step===4)burst(innerWidth*R(.12,.88),innerHeight*R(.1,.45),[PINK,BLUE,MIX][i%3],26)},i*480);
   all('#inv .osito').forEach((o,i)=>setTimeout(()=>{o.classList.add('hop');setTimeout(()=>o.classList.remove('hop'),720)},i*250));
